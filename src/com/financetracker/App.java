@@ -12,46 +12,55 @@ public class App {
         Scanner scanner = new Scanner(System.in);
 
         double balance = 0;
+        double totalIncome = 0;
+        double totalExpenses = 0;
 
         while (true) {
 
             System.out.println("1. Add income");
             System.out.println("2. Add expense");
             System.out.println("3. Show balance");
-            System.out.println("4. Exit");
+            System.out.println("4. Show incomes and expenses");
+            System.out.println("5. Exit");
     
             int option = scanner.nextInt();
 
-            if (option == 4) {
+            if (option == 5) {
                 break;
             }
                 switch (option) {
 
                 case 1: 
                     System.out.println("Enter the top-up amount: ");
-                    int topUp = scanner.nextInt();
+                    double topUp = scanner.nextDouble();
                     if (topUp <= 0) {
                         System.out.println("Invalid operation");
                         break;
                     }
                     balance += topUp;
+                    totalIncome += topUp;
                     System.out.println("The operation was successful");
                     break;
         
                 case 2: 
                     System.out.println("Enter the withdrawal amount: ");
-                    int withdrawal = scanner.nextInt();
-                if (withdrawal > balance & withdrawal < 0) {
+                    double withdrawal = scanner.nextDouble();
+                if (withdrawal > balance) {
+                    System.out.println("Insufficient funds");
+                } else if (withdrawal < 0){
                     System.out.println("Insufficient funds");
                 } else {
                     balance -= withdrawal;
+                    totalExpenses += withdrawal;
                     System.out.println("The operation was successful");
-        
                 }
                 break;
                 case 3: 
                     System.out.println("Your balance: " + balance);
                     break;
+                case 4:
+                    System.out.println("Your total income: " + totalIncome);
+                    System.out.println("Your total expenses: " + totalExpenses);
                 default :
                     System.out.println("You have choosen the wrong action"); 
                 break;
