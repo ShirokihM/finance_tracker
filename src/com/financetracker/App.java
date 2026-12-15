@@ -1,5 +1,6 @@
 package com.financetracker;
 import java.util.Scanner;
+import java.time.LocalDate;
 public class App {
     public static void main(String[] args) {
 
@@ -55,17 +56,36 @@ public class App {
                     System.out.println("The operation was successful");
                 }
                 break;
+
                 case 3: 
                     System.out.println("Your balance: " + balance);
                     break;
+
                 case 4:
                     System.out.println("Your total income: " + totalIncome);
                     System.out.println("Your total expenses: " + totalExpenses);
+                    break;
                 default :
                     System.out.println("You have choosen the wrong action"); 
                 break;
         }
     }
 
+    }
+}
+
+class Transaction {
+    private double transactionAmount;
+    private String transactionType;
+    private String transactionCategory;
+    // private private LocalDate transactionDate = LocalDate.now();
+
+
+    public Transaction(double transactionAmount, String transactionType, String transactionCategory) {
+
+        this.transactionAmount = transactionAmount;
+        this.transactionType = transactionType;
+        this.transactionCategory = transactionCategory;
+        // this.transactionDate = transactionDate;
     }
 }
